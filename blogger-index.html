@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator Tools - Free Online Calculators</title>
+    <meta name="description" content="Free online calculator tools including Percentage Calculator, GST Calculator, and Profit/Loss Calculator with real-time calculations.">
+    <meta name="keywords" content="percentage calculator, GST calculator, profit loss calculator, free online calculators">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Custom Styles -->
+    <style>
+        :root {
+            --primary-color: #3b82f6;
+            --primary-hover: #2563eb;
+            --success-color: #10b981;
+            --error-color: #ef4444;
+            --background-light: #f8fafc;
+            --background-dark: #1e293b;
+            --card-light: #ffffff;
+            --card-dark: #334155;
+            --text-light: #1e293b;
+            --text-dark: #f1f5f9;
+        }
+
+        .dark {
+            --bg-color: var(--background-dark);
+            --card-color: var(--card-dark);
+            --text-color: var(--text-dark);
+        }
+
+        .light {
+            --bg-color: var(--background-light);
+            --card-color: var(--card-light);
+            --text-color: var(--text-light);
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            transition: all 0.3s ease;
+        }
+
+        .card {
+            background-color: var(--card-color);
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            transition: all 0.2s ease;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-1px);
+        }
+
+        .calculator-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .calculator-card {
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .calculator-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px -3px rgba(0, 0, 0, 0.15);
+        }
+
+        .result-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            margin-top: 1rem;
+        }
+
+        .step-explanation {
+            background-color: rgba(59, 130, 246, 0.1);
+            border-left: 4px solid var(--primary-color);
+            padding: 1rem;
+            margin-top: 1rem;
+            border-radius: 0.5rem;
+        }
+    </style>
+</head>
+<body class="light min-h-screen">
+    <div class="container mx-auto px-4 py-8">
+        <!-- Header -->
+        <header class="text-center mb-12">
+            <h1 class="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+                Calculator Tools
+            </h1>
+            <p class="text-xl text-gray-600 dark:text-gray-300 mb-6">
+                Professional calculators for business and daily use
+            </p>
+            
+            <!-- Theme Toggle -->
+            <button id="themeToggle" class="btn-primary text-white px-6 py-2 rounded-full font-semibold">
+                🌙 Dark Mode
+            </button>
+        </header>
+
+        <!-- Calculator Selection -->
+        <div class="calculator-grid">
+            <!-- Percentage Calculator -->
+            <div class="calculator-card card" onclick="showCalculator('percentage')">
+                <div class="text-center">
+                    <div class="text-4xl mb-4">📊</div>
+                    <h2 class="text-2xl font-bold mb-3">Percentage Calculator</h2>
+                    <p class="text-gray-600 dark:text-gray-300 mb-4">
+                        Calculate percentages with real-time results and step-by-step explanations
+                    </p>
+                    <div class="btn-primary text-white px-6 py-2 rounded-lg font-semibold inline-block">
+                        Use Calculator
+                    </div>
+                </div>
+            </div>
+
+            <!-- GST Calculator -->
+            <div class="calculator-card card" onclick="showCalculator('gst')">
+                <div class="text-center">
+                    <div class="text-4xl mb-4">🧾</div>
+                    <h2 class="text-2xl font-bold mb-3">GST Calculator</h2>
+                    <p class="text-gray-600 dark:text-gray-300 mb-4">
+                        Calculate GST inclusive and exclusive amounts with detailed breakdowns
+                    </p>
+                    <div class="btn-primary text-white px-6 py-2 rounded-lg font-semibold inline-block">
+                        Use Calculator
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profit/Loss Calculator -->
+            <div class="calculator-card card" onclick="showCalculator('profit')">
+                <div class="text-center">
+                    <div class="text-4xl mb-4">💰</div>
+                    <h2 class="text-2xl font-bold mb-3">Profit/Loss Calculator</h2>
+                    <p class="text-gray-600 dark:text-gray-300 mb-4">
+                        Calculate profit, loss percentages with color-coded results
+                    </p>
+                    <div class="btn-primary text-white px-6 py-2 rounded-lg font-semibold inline-block">
+                        Use Calculator
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Calculator Interfaces (Hidden by default) -->
+        
+        <!-- Percentage Calculator Interface -->
+        <div id="percentageCalculator" class="calculator-interface hidden mt-12">
+            <div class="card p-8 rounded-xl shadow-lg max-w-2xl mx-auto">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-3xl font-bold">📊 Percentage Calculator</h2>
+                    <button onclick="showHome()" class="text-gray-500 hover:text-gray-700 text-2xl">✕</button>
+                </div>
+
+                <!-- Mode Selection -->
+                <div class="mb-6">
+                    <label class="block text-sm font-medium mb-2">Calculation Mode:</label>
+                    <select id="percentageMode" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-500">
+                        <option value="basic">What is X% of Y?</option>
+                        <option value="percentage">What % of X is Y?</option>
+                        <option value="whole">X is what % of Y?</option>
+                    </select>
+                </div>
+
+                <!-- Input Fields -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                    <div>
+                        <label id="input1Label" class="block text-sm font-medium mb-2">Percentage (%):</label>
+                        <input type="number" id="percentageInput1" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-500" placeholder="Enter percentage">
+                    </div>
+                    <div>
+                        <label id="input2Label" class="block text-sm font-medium mb-2">Number:</label>
+                        <input type="number" id="percentageInput2" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-500" placeholder="Enter number">
+                    </div>
+                </div>
+
+                <!-- Results -->
+                <div id="percentageResult" class="result-box hidden">
+                    <h3 class="text-xl font-bold mb-2">Result</h3>
+                    <div id="percentageAnswer" class="text-2xl font-bold mb-3"></div>
+                    <div id="percentageExplanation" class="step-explanation"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- GST Calculator Interface -->
+        <div id="gstCalculator" class="calculator-interface hidden mt-12">
+            <div class="card p-8 rounded-xl shadow-lg max-w-2xl mx-auto">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-3xl font-bold">🧾 GST Calculator</h2>
+                    <button onclick="showHome()" class="text-gray-500 hover:text-gray-700 text-2xl">✕</button>
+                </div>
+
+                <!-- GST Mode Selection -->
+                <div class="mb-6">
+                    <label class="block text-sm font-medium mb-2">GST Calculation Mode:</label>
+                    <select id="gstMode" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-500">
+                        <option value="add">Add GST (Exclusive → Inclusive)</option>
+                        <option value="remove">Remove GST (Inclusive → Exclusive)</option>
+                    </select>
+                </div>
+
+                <!-- Input Fields -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Amount (₹):</label>
+                        <input type="number" id="gstAmount" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-500" placeholder="Enter amount">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2">GST Rate (%):</label>
+                        <select id="gstRate" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-500">
+                            <option value="5">5%</option>
+                            <option value="12">12%</option>
+                            <option value="18" selected>18%</option>
+                            <option value="28">28%</option>
+                            <option value="custom">Custom Rate</option>
+                        </select>
+                        <input type="number" id="customGstRate" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-500 mt-2 hidden" placeholder="Enter custom rate">
+                    </div>
+                </div>
+
+                <!-- Results -->
+                <div id="gstResult" class="result-box hidden">
+                    <h3 class="text-xl font-bold mb-3">GST Breakdown</h3>
+                    <div id="gstBreakdown"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Profit/Loss Calculator Interface -->
+        <div id="profitCalculator" class="calculator-interface hidden mt-12">
+            <div class="card p-8 rounded-xl shadow-lg max-w-2xl mx-auto">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-3xl font-bold">💰 Profit/Loss Calculator</h2>
+                    <button onclick="showHome()" class="text-gray-500 hover:text-gray-700 text-2xl">✕</button>
+                </div>
+
+                <!-- Input Fields -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Cost Price (₹):</label>
+                        <input type="number" id="costPrice" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-500" placeholder="Enter cost price">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Selling Price (₹):</label>
+                        <input type="number" id="sellingPrice" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-500" placeholder="Enter selling price">
+                    </div>
+                </div>
+
+                <!-- Results -->
+                <div id="profitResult" class="result-box hidden">
+                    <h3 class="text-xl font-bold mb-3">Calculation Result</h3>
+                    <div id="profitBreakdown"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Theme Management
+        const themeToggle = document.getElementById('themeToggle');
+        const body = document.body;
+        
+        function initializeTheme() {
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            body.className = savedTheme + ' min-h-screen';
+            updateThemeButton();
+        }
+        
+        function updateThemeButton() {
+            const isDark = body.classList.contains('dark');
+            themeToggle.textContent = isDark ? '☀️ Light Mode' : '🌙 Dark Mode';
+        }
+        
+        themeToggle.addEventListener('click', () => {
+            body.classList.toggle('dark');
+            body.classList.toggle('light');
+            const theme = body.classList.contains('dark') ? 'dark' : 'light';
+            localStorage.setItem('theme', theme);
+            updateThemeButton();
+        });
+
+        // Navigation
+        function showCalculator(type) {
+            // Hide all interfaces
+            document.querySelectorAll('.calculator-interface').forEach(el => el.classList.add('hidden'));
+            document.querySelector('.calculator-grid').classList.add('hidden');
+            document.querySelector('header').classList.add('hidden');
+            
+            // Show selected calculator
+            document.getElementById(type + 'Calculator').classList.remove('hidden');
+            
+            if (type === 'percentage') {
+                initPercentageCalculator();
+            } else if (type === 'gst') {
+                initGSTCalculator();
+            } else if (type === 'profit') {
+                initProfitCalculator();
+            }
+        }
+        
+        function showHome() {
+            document.querySelectorAll('.calculator-interface').forEach(el => el.classList.add('hidden'));
+            document.querySelector('.calculator-grid').classList.remove('hidden');
+            document.querySelector('header').classList.remove('hidden');
+        }
+
+        // Percentage Calculator
+        function initPercentageCalculator() {
+            const mode = document.getElementById('percentageMode');
+            const input1 = document.getElementById('percentageInput1');
+            const input2 = document.getElementById('percentageInput2');
+            const input1Label = document.getElementById('input1Label');
+            const input2Label = document.getElementById('input2Label');
+            
+            function updateLabels() {
+                const selectedMode = mode.value;
+                if (selectedMode === 'basic') {
+                    input1Label.textContent = 'Percentage (%):';
+                    input2Label.textContent = 'Of Number:';
+                } else if (selectedMode === 'percentage') {
+                    input1Label.textContent = 'Number (X):';
+                    input2Label.textContent = 'Of Total (Y):';
+                } else {
+                    input1Label.textContent = 'Part (X):';
+                    input2Label.textContent = 'Whole (Y):';
+                }
+            }
+            
+            function calculatePercentage() {
+                const val1 = parseFloat(input1.value) || 0;
+                const val2 = parseFloat(input2.value) || 0;
+                const selectedMode = mode.value;
+                const resultDiv = document.getElementById('percentageResult');
+                const answerDiv = document.getElementById('percentageAnswer');
+                const explanationDiv = document.getElementById('percentageExplanation');
+                
+                if (val1 && val2) {
+                    let result, explanation;
+                    
+                    if (selectedMode === 'basic') {
+                        result = (val1 * val2) / 100;
+                        explanation = `Calculation: ${val1}% × ${val2} ÷ 100 = ${result}`;
+                    } else if (selectedMode === 'percentage') {
+                        result = (val1 / val2) * 100;
+                        explanation = `Calculation: (${val1} ÷ ${val2}) × 100 = ${result.toFixed(2)}%`;
+                    } else {
+                        result = (val1 / val2) * 100;
+                        explanation = `Calculation: (${val1} ÷ ${val2}) × 100 = ${result.toFixed(2)}%`;
+                    }
+                    
+                    answerDiv.textContent = selectedMode === 'basic' ? result.toString() : result.toFixed(2) + '%';
+                    explanationDiv.innerHTML = `<strong>Step-by-step:</strong><br>${explanation}`;
+                    resultDiv.classList.remove('hidden');
+                } else {
+                    resultDiv.classList.add('hidden');
+                }
+            }
+            
+            mode.addEventListener('change', updateLabels);
+            input1.addEventListener('input', calculatePercentage);
+            input2.addEventListener('input', calculatePercentage);
+            
+            updateLabels();
+        }
+
+        // GST Calculator
+        function initGSTCalculator() {
+            const amount = document.getElementById('gstAmount');
+            const rate = document.getElementById('gstRate');
+            const customRate = document.getElementById('customGstRate');
+            const mode = document.getElementById('gstMode');
+            
+            function calculateGST() {
+                const amountVal = parseFloat(amount.value) || 0;
+                const rateVal = rate.value === 'custom' ? (parseFloat(customRate.value) || 0) : parseFloat(rate.value);
+                const modeVal = mode.value;
+                const resultDiv = document.getElementById('gstResult');
+                const breakdownDiv = document.getElementById('gstBreakdown');
+                
+                if (amountVal && rateVal) {
+                    let gstAmount, finalAmount, baseAmount;
+                    
+                    if (modeVal === 'add') {
+                        baseAmount = amountVal;
+                        gstAmount = (amountVal * rateVal) / 100;
+                        finalAmount = amountVal + gstAmount;
+                    } else {
+                        finalAmount = amountVal;
+                        baseAmount = amountVal / (1 + rateVal / 100);
+                        gstAmount = amountVal - baseAmount;
+                    }
+                    
+                    breakdownDiv.innerHTML = `
+                        <div class="space-y-2">
+                            <div class="flex justify-between">
+                                <span>Base Amount:</span>
+                                <span class="font-bold">₹${baseAmount.toFixed(2)}</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>GST (${rateVal}%):</span>
+                                <span class="font-bold">₹${gstAmount.toFixed(2)}</span>
+                            </div>
+                            <hr class="border-white/30">
+                            <div class="flex justify-between text-lg">
+                                <span>Total Amount:</span>
+                                <span class="font-bold">₹${finalAmount.toFixed(2)}</span>
+                            </div>
+                        </div>
+                    `;
+                    resultDiv.classList.remove('hidden');
+                } else {
+                    resultDiv.classList.add('hidden');
+                }
+            }
+            
+            rate.addEventListener('change', () => {
+                customRate.classList.toggle('hidden', rate.value !== 'custom');
+            });
+            
+            amount.addEventListener('input', calculateGST);
+            rate.addEventListener('change', calculateGST);
+            customRate.addEventListener('input', calculateGST);
+            mode.addEventListener('change', calculateGST);
+        }
+
+        // Profit/Loss Calculator
+        function initProfitCalculator() {
+            const costPrice = document.getElementById('costPrice');
+            const sellingPrice = document.getElementById('sellingPrice');
+            
+            function calculateProfit() {
+                const cost = parseFloat(costPrice.value) || 0;
+                const selling = parseFloat(sellingPrice.value) || 0;
+                const resultDiv = document.getElementById('profitResult');
+                const breakdownDiv = document.getElementById('profitBreakdown');
+                
+                if (cost && selling) {
+                    const difference = selling - cost;
+                    const percentage = (difference / cost) * 100;
+                    const isProfit = difference > 0;
+                    const color = isProfit ? 'text-green-300' : 'text-red-300';
+                    const status = isProfit ? 'Profit' : 'Loss';
+                    
+                    breakdownDiv.innerHTML = `
+                        <div class="space-y-3">
+                            <div class="flex justify-between">
+                                <span>Cost Price:</span>
+                                <span class="font-bold">₹${cost.toFixed(2)}</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Selling Price:</span>
+                                <span class="font-bold">₹${selling.toFixed(2)}</span>
+                            </div>
+                            <hr class="border-white/30">
+                            <div class="flex justify-between text-lg">
+                                <span>${status}:</span>
+                                <span class="font-bold ${color}">₹${Math.abs(difference).toFixed(2)}</span>
+                            </div>
+                            <div class="flex justify-between text-lg">
+                                <span>${status} %:</span>
+                                <span class="font-bold ${color}">${Math.abs(percentage).toFixed(2)}%</span>
+                            </div>
+                        </div>
+                    `;
+                    resultDiv.classList.remove('hidden');
+                } else {
+                    resultDiv.classList.add('hidden');
+                }
+            }
+            
+            costPrice.addEventListener('input', calculateProfit);
+            sellingPrice.addEventListener('input', calculateProfit);
+        }
+
+        // Initialize
+        initializeTheme();
+    </script>
+</body>
+</html>
